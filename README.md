@@ -1,16 +1,17 @@
 # Robotics estimation and control demos
 
-Small Python demonstrations of state estimation and control methods I use or study:
-a linear Kalman filter, an EKF for a differential-drive robot, gyro + visual heading fusion
-with outlier rejection, the accuracy of a heading taken from a short forward move, and PID
-depth control of a winch-lowered payload.
+Small Python examples I put together while studying state estimation and control: a linear Kalman filter,
+an EKF for a differential-drive robot, gyro and visual heading fusion with outlier rejection, the accuracy of a
+heading taken from a short forward move, and PID depth control of a winch-lowered payload.
 
-> **What this repository is.** Educational code created with AI-assisted coding in December 2026
-> to study and explain these methods. It is **not** code from my internship at Hochschule Zittau/Görlitz,
-> my senior design project or my unpublished research at the University of Sharjah, and all
-> data are simulated. Examples 3 and 5 are motivated by a problem I met on real robots (an
-> ambiguous visual orientation estimate checked against an IMU), but they reproduce the idea,
-> not the original system.
+Examples 3 and 5 grew out of a problem I met on real robots during my internship: a visual orientation estimate
+could look confident and still be wrong. That led me to compare visual and inertial measurements and to look at
+heading estimation from a short observed movement
+([project write-up](https://github.com/hussein-aldalou/cooperative-mobile-robot-retrieval)). The examples reproduce the
+idea with simulated data, not the original system.
+
+All data here are simulated. None of this is code from my internship, my senior design project or my university
+research.
 
 ## Contents
 
@@ -63,7 +64,7 @@ python -m unittest discover -s tests -v
 The 21 tests check angle wrapping, Kalman filter convergence and covariance symmetry, filter
 consistency (average NEES ≈ 2), the motion and measurement Jacobians against finite differences,
 outlier gating, the probe-heading formula against Monte Carlo, PID limits and anti-windup, and the
-headline result of each example over several random seeds, and that invalid inputs (zero probe
+main result of each example over several random seeds. They also check that invalid inputs (zero probe
 displacement, a landmark at the robot position, non-positive time steps or noise values) raise an error.
 Tested with Python 3.12.10, numpy 2.5.5 and matplotlib 3.11.2; the GitHub Actions workflow in
 `.github/workflows/tests.yml` runs the tests on every push.
@@ -89,13 +90,9 @@ Tested with Python 3.12.10, numpy 2.5.5 and matplotlib 3.11.2; the GitHub Action
 * The EKF assumes known landmark positions and known data association.
 * Nothing here has been run on hardware.
 
-## Development and purpose
+## Author
 
-This educational repository was created with AI-assisted coding in December 2026 to support my study
-of robotics, state estimation and control. The examples use synthetic data and are separate from my
-internship and university research projects.
-
-Maintainer: Hussein Aldalou, Mechanical Engineering, University of Sharjah.
+Hussein Aldalou, Mechanical Engineering, University of Sharjah.
 [LinkedIn](https://www.linkedin.com/in/hussein-aldalou)
 
 ## Licence
